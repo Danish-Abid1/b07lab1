@@ -1,5 +1,9 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
 public class Driver {
-	public static void main(String [] args) {
+	public static void main(String [] args) throws FileNotFoundException, IOException {
 		Polynomial p = new Polynomial();
 		System.out.println(p.evaluate(3));
 		
@@ -23,11 +27,11 @@ public class Driver {
 		System.out.println("q(2) = " + q.evaluate(2));
 		
 		// Test file constructor
-		Polynomial romFile = new Polynomial(new File("input.txt"));
-		System.out.println("fromFile(2) = " + fromFile.evaluate(2);
+		Polynomial fromFile = new Polynomial(new File("input.txt"));
+		System.out.println("fromFile(2) = " + fromFile.evaluate(2));
 		
 		// Test saveToFile
-		fromFile.savetoFile("output.txt");
-		System.out.println("Polynomial saved to output.txt")
+		fromFile.saveToFile("output.txt");
+		System.out.println("Polynomial saved to output.txt");
 	}
 }
